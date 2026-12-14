@@ -31,6 +31,7 @@ const {
   canTransitionApplication,
   normalizedEmailHash,
   publicDealerCar,
+  serializePublicDealer,
   serializeDealer,
   serializeAdminDealer,
   serializeDealerApplication,
@@ -999,6 +1000,55 @@ app.get("/dealer/me", requireDealer, async (req, res) => {
 // Marketing data for the signed-out Dealer site: plan names, prices and limits only.
 app.get("/dealer-plans", async (_req, res) => {
   res.json({ tiers: publicDealerTiers(await getEffectiveTiers(database)) });
+});
+
+// Public dealership pages on the main site: approved dealers and the stock they have live.
+function isLiveDealerStock(car) {
+  return (car.status === LISTING_STATUS.PUBLISHED || car.status === DEALER_LISTING_STATUS.ACTIVE) && isPublicMarketplaceCar(car);
+}
+
+app.get("/dealers", async (_req, res) => {
+  try {
+    const [dealersSnapshot, carsSnapshot] = await Promise.all([
+      database.collection("dealers").where("dealerStatus", "==", DEALER_STATUS.APPROVED).get(),
+      database.collection("cars").where("status", "in", [LISTING_STATUS.PUBLISHED, DEALER_LISTING_STATUS.ACTIVE]).get(),
+    ]);
+    const stock = new Map();
+    for (const doc of carsSnapshot.docs) {
+      const car = serializeCar(doc);
+      if (!car.dealerId || !isLiveDealerStock(car)) continue;
+      const entry = stock.get(car.dealerId) || { count: 0, makes: new Set(), cover: null, minPrice: Infinity };
+      entry.count += 1;
+      if (car.make) entry.makes.add(car.make);
+      if (Number(car.price) > 0) entry.minPrice = Math.min(entry.minPrice, Number(car.price));
+      if (!entry.cover && car.images?.[0]) entry.cover = { carId: car.id, image: car.images[0] };
+      stock.set(car.dealerId, entry);
+    }
+    const dealers = dealersSnapshot.docs
+      .filter((doc) => stock.has(doc.id))
+      .map((doc) => {
+        const entry = stock.get(doc.id);
+        return { ...serializePublicDealer(doc), stockCount: entry.count, makes: [...entry.makes].sort().slice(0, 6), cover: entry.cover, fromPrice: Number.isFinite(entry.minPrice) ? entry.minPrice : null };
+      })
+      .sort((a, b) => b.stockCount - a.stockCount || a.businessName.localeCompare(b.businessName));
+    res.json({ dealers });
+  } catch (error) {
+    logger.error("Failed to list dealerships", error);
+    res.status(500).json({ error: "Unable to load dealerships." });
+  }
+});
+
+app.get("/dealers/:id", async (req, res) => {
+  try {
+    const snapshot = await database.collection("dealers").doc(req.params.id).get();
+    if (!snapshot.exists || snapshot.data().dealerStatus !== DEALER_STATUS.APPROVED) return res.status(404).json({ error: "Dealership not found." });
+    const carsSnapshot = await database.collection("cars").where("dealerId", "==", req.params.id).get();
+    const cars = carsSnapshot.docs.map(serializeCar).filter(isLiveDealerStock).map(publicCar).map(publicDealerCar);
+    res.json({ dealer: { ...serializePublicDealer(snapshot), stockCount: cars.length }, cars: applyCarFilters(cars, { sort: "newest", limit: 100 }) });
+  } catch (error) {
+    logger.error("Failed to load dealership", error);
+    res.status(500).json({ error: "Unable to load this dealership." });
+  }
 });
 
 app.get("/dealer/tiers", requireDealer, async (_req, res) => {

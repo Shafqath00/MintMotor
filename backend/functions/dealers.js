@@ -133,6 +133,23 @@ function serializeAdminDealer(snapshotOrData) {
   };
 }
 
+/** What a buyer may see on a dealership's public page: trading details only, never login email or company records. */
+function serializePublicDealer(snapshotOrData) {
+  const data = typeof snapshotOrData?.data === "function" ? snapshotOrData.data() : snapshotOrData || {};
+  const postcode = data.postcode || "";
+  return {
+    id: snapshotOrData?.id || data.authUid || "",
+    businessName: data.businessName || "",
+    dealerType: data.dealerType || "",
+    phone: data.phone || "",
+    website: data.website || "",
+    address: data.address || "",
+    postcode,
+    area: postcode.split(" ")[0] || "",
+    memberSince: serializeDate(data.approvedAt) || serializeDate(data.createdAt),
+  };
+}
+
 function publicDealerCar(car = {}) {
   const { tradePrice, dealerNotes, dealerId, ownerDealerId, ...safeCar } = car;
   return safeCar;
@@ -146,6 +163,7 @@ module.exports = {
   normalizeDealerEmail,
   normalizedEmailHash,
   publicDealerCar,
+  serializePublicDealer,
   serializeDealer,
   serializeAdminDealer,
   serializeDealerApplication,

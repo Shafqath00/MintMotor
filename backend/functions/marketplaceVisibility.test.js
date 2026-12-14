@@ -109,7 +109,16 @@ const db = fakeDatabase({
   },
   dealers: {
     "dealer-1": {
+      id: "dealer-1",
       dealerStatus: "approved",
+      businessName: "Northside Motors",
+      email: "private-login@example.com",
+      companyNumber: "01234567",
+      postcode: "LS1 4AP",
+    },
+    "dealer-suspended": {
+      dealerStatus: "suspended",
+      businessName: "Hidden Cars",
     },
   },
   storageDealerStatus: { "dealer-1": { dealerStatus: "approved" } },
@@ -192,4 +201,29 @@ test("GET /dealer/network/cars ONLY returns eligible private seller dealer-netwo
   const ids = res.body.cars.map((c) => c.id);
   assert.ok(ids.includes("dealer-network-free-car"), "Private dealer-network-free should be in dealer network");
   assert.ok(!ids.includes("dealer-active-car"), "Dealer inventory should NOT be in dealer network (now public only)");
+});
+
+test("GET /dealers/:id returns the dealership's public details and live stock only", async () => {
+  const res = await request(app).get("/dealers/dealer-1");
+  assert.equal(res.status, 200);
+  assert.equal(res.body.dealer.businessName, "Northside Motors");
+  assert.equal(res.body.dealer.area, "LS1");
+  assert.equal(res.body.dealer.stockCount, 1);
+  assert.equal(res.body.dealer.email, undefined, "Login email must stay private");
+  assert.equal(res.body.dealer.companyNumber, undefined);
+  assert.deepEqual(res.body.cars.map((c) => c.id), ["dealer-active-car"]);
+  assert.equal(res.body.cars[0].dealerId, undefined);
+});
+
+test("GET /dealers/:id hides suspended or unknown dealerships", async () => {
+  assert.equal((await request(app).get("/dealers/dealer-suspended")).status, 404);
+  assert.equal((await request(app).get("/dealers/nobody")).status, 404);
+});
+
+test("GET /dealers lists approved dealerships that have live stock", async () => {
+  const res = await request(app).get("/dealers");
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body.dealers.map((d) => d.id), ["dealer-1"]);
+  assert.equal(res.body.dealers[0].stockCount, 1);
+  assert.equal(res.body.dealers[0].email, undefined);
 });
