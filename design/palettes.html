@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MintMotor: palette options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Geist,system-ui,sans-serif;background:#fff;color:#111;padding:48px 24px;line-height:1.5}
+  .wrap{max-width:1200px;margin:0 auto}
+  h1{font-size:32px;letter-spacing:-.02em;font-weight:600}
+  .lede{color:#555;margin:8px 0 40px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:32px}
+  .opt{border-radius:24px;padding:32px;background:var(--canvas);color:var(--ink);border:1px solid var(--line)}
+  .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .opt h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:4px 0 8px}
+  .opt p.d{color:var(--muted);font-size:15px;max-width:440px}
+  .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+  .s{border-radius:12px;height:88px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;font-weight:500;border:1px solid rgba(0,0,0,.06)}
+  .s b{font-weight:600;font-size:12px}
+  /* mini mock */
+  .mock{background:var(--surface);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);font-size:13px}
+  .logo{font-weight:700;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
+  .dot{width:20px;height:20px;border-radius:6px;background:var(--accent)}
+  .nav span{color:var(--muted);margin-left:16px}
+  .hero{padding:40px 24px 24px;background:var(--hero);color:var(--hero-ink)}
+  .hero h3{font-size:36px;line-height:1.05;letter-spacing:-.03em;font-weight:600;max-width:360px}
+  .hero h3 em{font-style:normal;color:var(--hero-em)}
+  .search{margin-top:24px;background:var(--surface);border-radius:14px;padding:8px;display:flex;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .f{flex:1;border-radius:8px;background:var(--canvas);padding:10px 12px;font-size:12px;color:var(--muted)}
+  .btn{background:var(--primary);color:var(--on-primary);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px}
+  .card{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .img{height:84px;background:linear-gradient(160deg,var(--sand),var(--line))}
+  .cb{padding:12px}
+  .badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--mint-soft);color:var(--mint-ink)}
+  .t{font-weight:600;font-size:14px;margin-top:6px}
+  .m{color:var(--muted);font-size:12px}
+  .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+  .pr b{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .lnk{color:var(--link);font-weight:600;font-size:12px}
+  table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+  td{padding:6px 0;border-top:1px solid var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .A{--canvas:#FAF8F4;--surface:#FFFFFF;--sand:#F2EEE7;--line:#E5DFD5;--ink:#12201B;--muted:#5F6660;--primary:#0B4D3B;--on-primary:#FFFFFF;--accent:#9FE3C4;--mint-soft:#E6F5EE;--mint-ink:#0B4D3B;--link:#0B4D3B;--hero:#0B4D3B;--hero-ink:#FFFFFF;--hero-em:#9FE3C4}
+  .B{--canvas:#F5F6F4;--surface:#FFFFFF;--sand:#ECEEEB;--line:#E2E5E2;--ink:#0F1214;--muted:#5A625E;--primary:#0F1214;--on-primary:#FFFFFF;--accent:#35D49A;--mint-soft:#E3F7EE;--mint-ink:#0A7A55;--link:#0A7A55;--hero:#F5F6F4;--hero-ink:#0F1214;--hero-em:#0A7A55}
+  .B .btn{background:var(--primary)} .B .search .btn{background:var(--accent);color:#0F1214}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Two palette directions for MintMotor</h1>
+  <p class="lede">Both use the same type (Geist), 8px spacing and component shapes. Only the colour strategy differs. Every text pair shown passes WCAG AA, with ratios listed under each option.</p>
+
+  <div class="grid">
+    <!-- A -->
+    <section class="opt A">
+      <div class="tag">Option A</div>
+      <h2>Forest &amp; Mint</h2>
+      <p class="d">Deep forest green is the brand colour and the main action. Soft mint highlights it, on a warm paper-white base. The feel is quiet luxury, heritage and trust, like a private bank for cars.</p>
+      <div class="sw">
+        <div class="s" style="background:#0B4D3B;color:#fff"><b>Forest</b>#0B4D3B</div>
+        <div class="s" style="background:#9FE3C4;color:#12201B"><b>Mint</b>#9FE3C4</div>
+        <div class="s" style="background:#12201B;color:#fff"><b>Ink</b>#12201B</div>
+        <div class="s" style="background:#FAF8F4;color:#12201B"><b>Paper</b>#FAF8F4</div>
+        <div class="s" style="background:#F2EEE7;color:#12201B"><b>Sand</b>#F2EEE7</div>
+        <div class="s" style="background:#E6F5EE;color:#0B4D3B"><b>Mint 50</b>#E6F5EE</div>
+        <div class="s" style="background:#E5DFD5;color:#12201B"><b>Line</b>#E5DFD5</div>
+        <div class="s" style="background:#5F6660;color:#fff"><b>Muted</b>#5F6660</div>
+      </div>
+      <div class="mock">
+        <div class="nav"><div class="logo"><i class="dot"></i>MintMotor</div><div><span>Buy</span><span>Sell</span><span>Value</span><span>Check</span></div></div>
+        <div class="hero"><h3>Good cars, <em>honestly</em> priced.</h3>
+          <div class="search"><div class="f">Postcode</div><div class="f">Make</div><div class="f">Max price</div><div class="btn">Search 1,240 cars</div></div></div>
+        <div class="cards">
+          <div class="card"><div class="img"></div><div class="cb"><span class="badge">Great price</span><div class="t">BMW 3 Series 330e M Sport</div><div class="m">2021 · 28,400 mi · Hybrid · Auto</div><div class="pr"><b>£21,995</b><span class="lnk">£329/mo</span></div></div></div>
+          <div class="card"><div class="img"></div><div class="cb"><span class="badge">Electric</span><div class="t">Volkswagen ID.3 Pro S</div><div class="m">2022 · 14,100 mi · EV · Auto</div><div class="pr"><b>£19,450</b><span class="lnk">£289/mo</span></div></div></div>
+        </div>
+      </div>
+      <table><tr><td>White on Forest (buttons)</td><td>9.8 : 1</td></tr><tr><td>Ink on Paper (body)</td><td>15.9 : 1</td></tr><tr><td>Muted on Paper (secondary)</td><td>5.6 : 1</td></tr><tr><td>Mint on Forest (hero accent)</td><td>6.7 : 1</td></tr><tr><td>Forest on Mint 50 (badges)</td><td>8.7 : 1</td></tr></table>
+    </section>
+
+    <!-- B -->
+    <section class="opt B">
+      <div class="tag">Option B</div>
+      <h2>Graphite &amp; Mint</h2>
+      <p class="d">Near-black graphite carries the actions and type. A bright, fresh mint is used sparingly for the single key moment, such as the search button and highlights, on cool off-white. The feel is modern, tech-forward and EV-native.</p>
+      <div class="sw">
+        <div class="s" style="background:#0F1214;color:#fff"><b>Graphite</b>#0F1214</div>
+        <div class="s" style="background:#35D49A;color:#0F1214"><b>Mint</b>#35D49A</div>
+        <div class="s" style="background:#0A7A55;color:#fff"><b>Mint 700</b>#0A7A55</div>
+        <div class="s" style="background:#F5F6F4;color:#0F1214"><b>Mist</b>#F5F6F4</div>
+        <div class="s" style="background:#ECEEEB;color:#0F1214"><b>Fog</b>#ECEEEB</div>
+        <div class="s" style="background:#E3F7EE;color:#0A7A55"><b>Mint 50</b>#E3F7EE</div>
+        <div class="s" style="background:#E2E5E2;color:#0F1214"><b>Line</b>#E2E5E2</div>
+        <div class="s" style="background:#5A625E;color:#fff"><b>Muted</b>#5A625E</div>
+      </div>
+      <div class="mock">
+        <div class="nav"><div class="logo"><i class="dot"></i>MintMotor</div><div><span>Buy</span><span>Sell</span><span>Value</span><span>Check</span></div></div>
+        <div class="hero"><h3>Good cars, <em>honestly</em> priced.</h3>
+          <div class="search"><div class="f">Postcode</div><div class="f">Make</div><div class="f">Max price</div><div class="btn">Search 1,240 cars</div></div></div>
+        <div class="cards">
+          <div class="card"><div class="img"></div><div class="cb"><span class="badge">Great price</span><div class="t">BMW 3 Series 330e M Sport</div><div class="m">2021 · 28,400 mi · Hybrid · Auto</div><div class="pr"><b>£21,995</b><span class="lnk">£329/mo</span></div></div></div>
+          <div class="card"><div class="img"></div><div class="cb"><span class="badge">Electric</span><div class="t">Volkswagen ID.3 Pro S</div><div class="m">2022 · 14,100 mi · EV · Auto</div><div class="pr"><b>£19,450</b><span class="lnk">£289/mo</span></div></div></div>
+        </div>
+      </div>
+      <table><tr><td>White on Graphite (buttons)</td><td>18.8 : 1</td></tr><tr><td>Graphite on Mint (search CTA)</td><td>9.9 : 1</td></tr><tr><td>Mint 700 on white (links, prices)</td><td>5.3 : 1</td></tr><tr><td>Muted on Mist (secondary)</td><td>5.8 : 1</td></tr><tr><td>Bright mint as text on white</td><td>1.9 : 1 · never used for text</td></tr></table>
+    </section>
+  </div>
+  <p class="lede" style="margin-top:32px">Sample prices, mileages and the car count are placeholders.</p>
+</div>
+</body>
+</html>

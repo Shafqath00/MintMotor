@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=380 subtitle="Select trigger and dropdown menu, with empty state" -->
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div class="mm-demo" style="grid-template-columns:280px 280px 280px">
+<div class="mm-stack"><div class="mm-field"><span class="mm-label">Make</span><div class="mm-input mm-input--select" role="combobox" aria-expanded="false"><span>Any make</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-field"><span class="mm-label">Model</span><div class="mm-input mm-input--select is-disabled" aria-disabled="true"><span>Choose a make first</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+<div class="mm-stack"><div class="mm-field"><span class="mm-label">Make</span><div class="mm-input mm-input--select is-focus" role="combobox" aria-expanded="true"><span>BMW</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-menu" role="listbox"><div class="mm-menu-head mm-cap">Popular</div>
+<div role="option" aria-selected="true">BMW <span class="mm-cap">(212)</span></div>
+<div role="option" class="is-hover">Audi <span class="mm-cap">(184)</span></div>
+<div role="option">Ford <span class="mm-cap">(240)</span></div><div class="mm-menu-sep"></div>
+<div role="option" aria-disabled="true">Alpine <span class="mm-cap">(0)</span></div></div></div>
+<div class="mm-stack"><div class="mm-field"><span class="mm-label">Model</span><div class="mm-input mm-input--select is-focus"><input value="Zest" aria-label="Search models"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-menu"><div class="mm-menu-empty">No models match “Zest”. Check the spelling or <a class="mm-link" href="#">browse all BMW</a>.</div></div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- @dsCard height=300 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+  html, body { margin: 0; background: var(--mist); }
+  .cv { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--mist); }
+  .art { position: absolute; left: 480px; top: 0; width: 480px; height: 300px; }
+  .ink { fill: var(--ink); } .mint { fill: var(--mint); } .tint { fill: var(--mint-tint); } .fog { fill: var(--fog); }
+  .r { rx: var(--radius-2xl); ry: var(--radius-2xl); }
+  .p { rx: 4px; ry: 4px; }
+  .txt { position: absolute; left: 48px; bottom: 48px; max-width: 420px; }
+  .name { margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 80px; line-height: .92; letter-spacing: -0.04em; color: var(--ink); }
+  .tag { margin: 16px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cv">
+  <svg class="art" viewBox="0 0 480 300" aria-hidden="true">
+    <!--
+      blocks: ink 256x232 slab (radius-2xl) bleeding off the top; mint 160x160 bleeding right; mint-tint 160x96 and fog 256x96 bleeding off the bottom.
+      arrangement: one tall graphite slab with satellites; mint is the brand hue, so it gets the second-biggest block even though the UI spends it sparingly.
+      pattern: a literal motif, road lane markings, as rows of pills (radius-full: half of 8px); MintMotor is about cars, and pills echo its chips.
+      steps and radii: pills space-32 x space-8 with space-16 gaps, rows space-48 apart; blocks separated by space-16; corners radius-2xl.
+    -->
+    <rect class="ink r" x="64" y="-24" width="256" height="232"/>
+    <rect class="mint r" x="336" y="48" width="160" height="160"/>
+    <rect class="tint r" x="336" y="224" width="160" height="96"/>
+    <rect class="fog r" x="64" y="224" width="256" height="96"/>
+    <g class="mint">
+      <rect class="p" x="96" y="64" width="32" height="8"/><rect class="p" x="144" y="64" width="32" height="8"/><rect class="p" x="192" y="64" width="32" height="8"/><rect class="p" x="240" y="64" width="32" height="8"/>
+      <rect class="p" x="120" y="112" width="32" height="8"/><rect class="p" x="168" y="112" width="32" height="8"/><rect class="p" x="216" y="112" width="32" height="8"/><rect class="p" x="264" y="112" width="32" height="8"/>
+      <rect class="p" x="96" y="160" width="32" height="8"/><rect class="p" x="144" y="160" width="32" height="8"/><rect class="p" x="192" y="160" width="32" height="8"/><rect class="p" x="240" y="160" width="32" height="8"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <h1 class="name">MintMotor</h1>
+    <p class="tag">Good cars, honestly priced. Graphite &amp; Mint, light theme.</p>
+  </div>
+</div>
+</body>
+</html>

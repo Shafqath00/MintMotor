@@ -1,0 +1,11 @@
+<!-- @dsCard group="Feedback" height=330 subtitle="Empty, error and loading patterns" -->
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div class="mm-demo" style="grid-template-columns:repeat(3,1fr)">
+<div class="mm-empty"><div class="mm-empty-ico"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/></svg></div><h4>No exact matches</h4><p>Try widening the distance or removing a filter. 14 cars match without “Under 30k miles”.</p><button class="mm-btn mm-btn--secondary mm-btn--sm">Remove “Under 30k miles”</button></div>
+<div class="mm-empty"><div class="mm-empty-ico"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="m2 2 20 20"/></svg></div><h4>Couldn't load cars</h4><p>Something went wrong on our side. Your filters are saved.</p><button class="mm-btn mm-btn--primary mm-btn--sm">Try again</button></div>
+<div class="mm-card" aria-busy="true" aria-label="Loading"><div class="mm-skel" style="aspect-ratio:4/3;border-radius:0"></div><div class="mm-card-body"><div class="mm-skel" style="height:20px;width:70%"></div><div class="mm-skel" style="height:14px;width:50%"></div><div class="mm-skel" style="height:14px;width:85%"></div><div class="mm-skel" style="height:24px;width:40%;margin-top:12px"></div></div></div>
+</div>
+</body>
+</html>

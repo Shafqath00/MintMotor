@@ -1,0 +1,668 @@
+<!DOCTYPE html><html data-theme="light"><head><meta charset="utf-8"><style>/* MintMotor design system — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ink: #0F1214;
+  --ink-soft: #2A3033;
+  --muted: #5A625E;
+  --subtle: #8A918D;
+  --line: #E2E5E2;
+  --surface: #FFFFFF;
+  --mist: #F5F6F4;
+  --fog: #ECEEEB;
+  --mint: #35D49A;
+  --mint-hover: #22B07D;
+  --mint-deep: #0A7A55;
+  --mint-tint: #E3F7EE;
+  --on-mint: var(--ink);
+  --on-ink: #FFFFFF;
+  --on-ink-muted: #A9B0AC;
+  --danger: #B42318;
+  --danger-tint: #FDECEA;
+  --warning: #7A4D00;
+  --warning-tint: #FFF4DB;
+  --info: #1D5FD1;
+  --info-tint: #E8F0FD;
+  --focus: var(--mint-deep);
+  --scrim: rgba(15, 18, 20, 0.48);
+  --shadow-sm: 0 1px 2px rgba(15, 18, 20, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 18, 20, 0.08);
+  --shadow-lg: 0 24px 48px rgba(15, 18, 20, 0.16);
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --container-max: 1280px;
+  --gutter-mobile: 16px;
+  --gutter-tablet: 24px;
+  --gutter-desktop: 32px;
+  --header-height: 72px;
+  --control-height: 48px;
+  --font-sans: Geist, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+.display-xl { font-family: var(--font-sans); font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.035em; }
+.display-l { font-family: var(--font-sans); font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -0.03em; }
+.h1 { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.025em; }
+.h2 { font-family: var(--font-sans); font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.h3 { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.015em; }
+.h4 { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.body-l { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-s { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; }
+.price-l { font-family: var(--font-sans); font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
+.price { font-family: var(--font-sans); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.stat { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.03em; }
+</style><style>/* MintMotor components: one stylesheet, built only from tokens.css variables. Class prefix: mm- */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 24px; color: var(--ink); background: var(--mist); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01"; }
+.mm-num, .price, .price-l, .stat { font-variant-numeric: tabular-nums; }
+.mm-muted { color: var(--muted); }
+.mm-stack { display: flex; flex-direction: column; gap: var(--space-16); }
+.mm-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.mm-cap { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
+.mm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mm-ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mm-ico-sm { width: 16px; height: 16px; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible,
+.is-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ---------- Button ---------- */
+.mm-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--control-height); padding: 0 var(--space-24); border-radius: var(--radius-md); border: 1px solid transparent; font: 600 16px/24px var(--font-sans); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.mm-btn--primary { background: var(--ink); color: var(--on-ink); }
+.mm-btn--primary:hover, .mm-btn--primary.is-hover { background: var(--ink-soft); }
+.mm-btn--primary:active, .mm-btn--primary.is-active { background: var(--ink); transform: translateY(1px); }
+.mm-btn--accent { background: var(--mint); color: var(--on-mint); }
+.mm-btn--accent:hover, .mm-btn--accent.is-hover { background: var(--mint-hover); }
+.mm-btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--subtle); }
+.mm-btn--secondary:hover, .mm-btn--secondary.is-hover { background: var(--fog); border-color: var(--ink); }
+.mm-btn--ghost { background: transparent; color: var(--ink); }
+.mm-btn--ghost:hover, .mm-btn--ghost.is-hover { background: var(--fog); }
+.mm-btn--danger { background: var(--danger); color: var(--on-ink); }
+.mm-btn--sm { height: 40px; padding: 0 var(--space-16); font-size: 14px; }
+.mm-btn--lg { height: 56px; padding: 0 var(--space-32); font-size: 16px; }
+.mm-btn--icon { width: var(--control-height); padding: 0; }
+.mm-btn--sm.mm-btn--icon { width: 40px; }
+.mm-btn:disabled, .mm-btn.is-disabled { background: var(--fog); color: var(--subtle); border-color: transparent; cursor: not-allowed; transform: none; }
+.mm-btn.is-loading { pointer-events: none; }
+.mm-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: mm-spin 700ms linear infinite; }
+@keyframes mm-spin { to { transform: rotate(360deg); } }
+.mm-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mm-link:hover { text-decoration-thickness: 2px; }
+.mm-link--arrow { display: inline-flex; align-items: center; gap: var(--space-4); text-decoration: none; }
+.mm-link--arrow:hover { text-decoration: underline; }
+
+/* ---------- Field / Input / Select ---------- */
+.mm-field { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.mm-label { font: 500 14px/20px var(--font-sans); color: var(--ink); }
+.mm-help { font: 400 14px/20px var(--font-sans); color: var(--muted); }
+.mm-error { font: 500 14px/20px var(--font-sans); color: var(--danger); display: flex; gap: var(--space-4); align-items: center; }
+.mm-input { position: relative; display: flex; align-items: center; gap: var(--space-8); height: var(--control-height); padding: 0 var(--space-16); background: var(--surface); border: 1px solid var(--subtle); border-radius: var(--radius-md); color: var(--ink); transition: border-color var(--duration-fast) var(--ease-out); }
+.mm-input input, .mm-input select { all: unset; flex: 1; min-width: 0; font: 400 16px/24px var(--font-sans); color: var(--ink); }
+.mm-input input::placeholder { color: var(--muted); }
+.mm-input .mm-ico { color: var(--muted); }
+.mm-input:hover, .mm-input.is-hover { border-color: var(--ink); }
+.mm-input:focus-within, .mm-input.is-focus { border-color: var(--ink); outline: 2px solid var(--focus); outline-offset: 2px; }
+.mm-input.is-error { border-color: var(--danger); }
+.mm-input.is-disabled { background: var(--mist); border-color: var(--line); color: var(--subtle); }
+.mm-input.is-disabled input::placeholder { color: var(--subtle); }
+.mm-input--select { cursor: pointer; justify-content: space-between; }
+.mm-input--lg { height: 56px; }
+.mm-input .mm-prefix { color: var(--muted); }
+
+/* Checkbox, radio, switch */
+.mm-check { display: inline-flex; align-items: center; gap: var(--space-12); font: 400 16px/24px var(--font-sans); cursor: pointer; }
+.mm-box { width: 20px; height: 20px; border-radius: var(--radius-sm); border: 1.5px solid var(--subtle); background: var(--surface); display: grid; place-items: center; flex: none; }
+.mm-box.is-on { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.mm-switch { width: 44px; height: 24px; border-radius: var(--radius-full); background: var(--subtle); position: relative; flex: none; transition: background-color var(--duration-fast) var(--ease-out); }
+.mm-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-sm); transition: transform var(--duration-base) var(--ease-out); }
+.mm-switch.is-on { background: var(--ink); }
+.mm-switch.is-on::after { transform: translateX(20px); }
+
+/* ---------- Tabs ---------- */
+.mm-tabs { display: flex; gap: var(--space-24); border-bottom: 1px solid var(--line); }
+.mm-tab { all: unset; cursor: pointer; padding: var(--space-12) 0; font: 500 14px/20px var(--font-sans); color: var(--muted); position: relative; }
+.mm-tab:hover { color: var(--ink); }
+.mm-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.mm-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--ink); }
+.mm-tabs--accent .mm-tab[aria-selected="true"]::after { background: var(--mint); height: 3px; }
+.mm-tab:disabled, .mm-tab[aria-disabled="true"] { color: var(--subtle); cursor: not-allowed; }
+.mm-seg { display: inline-flex; padding: var(--space-4); gap: var(--space-4); background: var(--fog); border-radius: var(--radius-md); }
+.mm-seg button { all: unset; cursor: pointer; padding: var(--space-8) var(--space-16); border-radius: var(--radius-sm); font: 500 14px/20px var(--font-sans); color: var(--muted); }
+.mm-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+/* ---------- Chip ---------- */
+.mm-chip { display: inline-flex; align-items: center; gap: var(--space-8); height: 36px; padding: 0 var(--space-16); border-radius: var(--radius-full); border: 1px solid var(--subtle); background: var(--surface); font: 500 14px/20px var(--font-sans); color: var(--ink); cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+.mm-chip:hover, .mm-chip.is-hover { border-color: var(--ink); }
+.mm-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.mm-chip--removable { background: var(--mint-tint); border-color: transparent; color: var(--ink); padding-right: var(--space-8); }
+.mm-chip--removable button { all: unset; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; }
+.mm-chip--removable button:hover { background: rgba(15, 18, 20, 0.08); }
+.mm-chip:disabled, .mm-chip.is-disabled { color: var(--subtle); border-color: var(--line); cursor: not-allowed; }
+.mm-chip .mm-count { color: var(--muted); font-weight: 400; }
+.mm-chip[aria-pressed="true"] .mm-count { color: var(--on-ink-muted); }
+
+/* ---------- Badge ---------- */
+.mm-badge { display: inline-flex; align-items: center; gap: var(--space-4); height: 24px; padding: 0 var(--space-8); border-radius: var(--radius-full); font: 500 12px/16px var(--font-sans); white-space: nowrap; }
+.mm-badge .mm-ico { width: 14px; height: 14px; stroke-width: 2; }
+.mm-badge--positive { background: var(--mint-tint); color: var(--mint-deep); }
+.mm-badge--neutral { background: var(--fog); color: var(--ink); }
+.mm-badge--strong { background: var(--ink); color: var(--on-ink); }
+.mm-badge--warning { background: var(--warning-tint); color: var(--warning); }
+.mm-badge--danger { background: var(--danger-tint); color: var(--danger); }
+.mm-badge--overlay { background: rgba(255, 255, 255, 0.92); color: var(--ink); backdrop-filter: blur(8px); }
+
+/* ---------- Dropdown / menu ---------- */
+.mm-menu { min-width: 240px; padding: var(--space-8); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.mm-menu [role="option"], .mm-menu [role="menuitem"] { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm); font: 400 16px/24px var(--font-sans); cursor: pointer; }
+.mm-menu [role="option"]:hover, .mm-menu .is-hover { background: var(--fog); }
+.mm-menu [aria-selected="true"] { font-weight: 600; }
+.mm-menu [aria-disabled="true"] { color: var(--subtle); cursor: not-allowed; }
+.mm-menu-sep { height: 1px; background: var(--line); margin: var(--space-8) 0; }
+.mm-menu-head { padding: var(--space-8) var(--space-12) var(--space-4); }
+.mm-menu-empty { padding: var(--space-16) var(--space-12); color: var(--muted); font-size: 14px; }
+
+/* ---------- Slider ---------- */
+.mm-slider { position: relative; height: 24px; }
+.mm-slider-track { position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 2px; background: var(--line); }
+.mm-slider-range { position: absolute; top: 10px; height: 4px; border-radius: 2px; background: var(--ink); }
+.mm-slider-thumb { position: absolute; top: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); cursor: grab; }
+.mm-slider-thumb.is-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mm-histo { display: flex; align-items: flex-end; gap: 2px; height: 40px; margin-bottom: var(--space-8); }
+.mm-histo i { flex: 1; background: var(--fog); border-radius: 2px 2px 0 0; }
+.mm-histo i.is-in { background: var(--mint); }
+.mm-slider.is-disabled .mm-slider-range { background: var(--subtle); }
+.mm-slider.is-disabled .mm-slider-thumb { border-color: var(--subtle); cursor: not-allowed; }
+
+/* ---------- Search bar ---------- */
+.mm-search { background: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); padding: var(--space-16) var(--space-24) var(--space-24); }
+.mm-search .mm-tabs { border-bottom: 0; margin-bottom: var(--space-16); }
+.mm-search-fields { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr auto; gap: var(--space-8); }
+.mm-search-fields .mm-input { height: 56px; background: var(--mist); border-color: transparent; }
+.mm-search-fields .mm-input:hover { border-color: var(--subtle); }
+.mm-search-fields .mm-input:focus-within, .mm-search-fields .mm-input.is-focus { background: var(--surface); border-color: var(--ink); }
+.mm-search-fields .mm-input .mm-k { display: flex; flex-direction: column; min-width: 0; }
+.mm-search-fields .mm-input .mm-k small { font: 500 12px/16px var(--font-sans); color: var(--muted); }
+.mm-search-fields .mm-input .mm-k span { font: 500 15px/20px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-search-foot { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-16); font-size: 14px; color: var(--muted); }
+@media (max-width: 860px) {
+  .mm-search { padding: var(--space-16); }
+  .mm-search-fields { grid-template-columns: 1fr 1fr; }
+  .mm-search-fields > :first-child, .mm-search-fields > .mm-btn { grid-column: 1 / -1; }
+}
+
+/* ---------- Header / nav ---------- */
+.mm-header { height: var(--header-height); display: flex; align-items: center; gap: var(--space-32); padding: 0 var(--gutter-desktop); background: var(--surface); border-bottom: 1px solid var(--line); }
+.mm-logo { display: inline-flex; align-items: center; gap: var(--space-8); font: 700 20px/24px var(--font-sans); letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+.mm-logo i { width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px var(--mint-tint); }
+.mm-nav { display: flex; gap: var(--space-4); }
+.mm-nav a { padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); font: 500 15px/20px var(--font-sans); color: var(--muted); text-decoration: none; }
+.mm-nav a:hover { color: var(--ink); background: var(--fog); }
+.mm-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.mm-header-end { margin-left: auto; display: flex; align-items: center; gap: var(--space-8); }
+.mm-dotcount { position: relative; }
+.mm-dotcount b { position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--mint); color: var(--on-mint); font: 600 11px/18px var(--font-sans); text-align: center; }
+.mm-header--mobile { height: 64px; padding: 0 var(--gutter-mobile); gap: var(--space-8); }
+
+/* ---------- Footer ---------- */
+.mm-footer { background: var(--ink); color: var(--on-ink-muted); padding: var(--space-64) var(--gutter-desktop) var(--space-32); }
+.mm-footer .mm-logo { color: var(--on-ink); }
+.mm-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: var(--space-32); }
+.mm-footer h4 { margin: 0 0 var(--space-16); font: 600 14px/20px var(--font-sans); color: var(--on-ink); }
+.mm-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-12); font-size: 14px; }
+.mm-footer a { color: var(--on-ink-muted); text-decoration: none; }
+.mm-footer a:hover { color: var(--on-ink); text-decoration: underline; }
+.mm-footer a:focus-visible { outline-color: var(--mint); }
+.mm-footer-base { margin-top: var(--space-48); padding-top: var(--space-24); border-top: 1px solid var(--ink-soft); display: flex; justify-content: space-between; gap: var(--space-16); flex-wrap: wrap; font-size: 13px; }
+.mm-footer .mm-input { background: var(--ink-soft); border-color: var(--muted); color: var(--on-ink); }
+.mm-footer .mm-input input { color: var(--on-ink); }
+.mm-footer .mm-input input::placeholder { color: var(--on-ink-muted); }
+
+/* ---------- Modal / sheet ---------- */
+.mm-scrim { background: var(--scrim); display: grid; place-items: center; padding: var(--space-24); }
+.mm-modal { width: 100%; max-width: 480px; background: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+.mm-modal-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-24) var(--space-24) 0; }
+.mm-modal-head h3 { margin: 0; }
+.mm-modal-body { padding: var(--space-16) var(--space-24) var(--space-24); display: grid; gap: var(--space-16); }
+.mm-modal-foot { display: flex; justify-content: flex-end; gap: var(--space-8); padding: var(--space-16) var(--space-24); border-top: 1px solid var(--line); }
+.mm-sheet { background: var(--surface); border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-lg); }
+.mm-grabber { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: var(--space-8) auto 0; }
+
+/* ---------- Toast / notice ---------- */
+.mm-toast { display: flex; align-items: flex-start; gap: var(--space-12); width: 380px; max-width: 100%; padding: var(--space-16); border-radius: var(--radius-lg); background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-lg); font-size: 14px; line-height: 20px; }
+.mm-toast strong { display: block; font-weight: 600; }
+.mm-toast .mm-toast-body { flex: 1; color: var(--on-ink-muted); }
+.mm-toast .mm-toast-body strong { color: var(--on-ink); }
+.mm-toast .mm-ico { color: var(--mint); }
+.mm-toast--error { background: var(--danger-tint); color: var(--danger); }
+.mm-toast--error .mm-toast-body, .mm-toast--error .mm-toast-body strong, .mm-toast--error .mm-ico { color: var(--danger); }
+.mm-toast a { color: inherit; font-weight: 600; }
+.mm-toast button { all: unset; cursor: pointer; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.mm-notice { display: flex; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-lg); font-size: 14px; line-height: 20px; }
+.mm-notice--info { background: var(--info-tint); color: var(--ink); }
+.mm-notice--info .mm-ico { color: var(--info); }
+.mm-notice--warning { background: var(--warning-tint); color: var(--warning); }
+.mm-notice--error { background: var(--danger-tint); color: var(--danger); }
+
+/* ---------- Image placeholder ---------- */
+.mm-ph { position: relative; background: linear-gradient(180deg, var(--fog), var(--mist)); display: grid; place-items: center; overflow: hidden; color: var(--subtle); }
+.mm-ph svg.mm-car { width: 62%; max-width: 280px; height: auto; fill: var(--line); stroke: none; }
+.mm-ph--dark { background: linear-gradient(180deg, var(--ink-soft), var(--ink)); }
+.mm-ph--dark svg.mm-car { fill: var(--ink-soft); filter: brightness(1.5); }
+.mm-skel { background: var(--fog); border-radius: var(--radius-sm); position: relative; overflow: hidden; }
+.mm-skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent); animation: mm-shimmer 1.4s infinite; }
+@keyframes mm-shimmer { to { transform: translateX(100%); } }
+
+/* ---------- Cards: shared ---------- */
+.mm-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; transition: box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out); }
+a.mm-card:hover, .mm-card.is-hover { border-color: var(--subtle); box-shadow: var(--shadow-md); }
+.mm-card-body { padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8); flex: 1; }
+.mm-card h4, .mm-card h3, .mm-card p { margin: 0; }
+
+/* Vehicle card */
+.mm-vc-media { position: relative; aspect-ratio: 4 / 3; }
+.mm-vc-media .mm-ph, .mm-vc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mm-vc-media .mm-badges { position: absolute; top: var(--space-12); left: var(--space-12); display: flex; gap: var(--space-4); }
+.mm-save { position: absolute; top: var(--space-8); right: var(--space-8); width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255, 255, 255, 0.92); color: var(--ink); cursor: pointer; }
+.mm-save:hover { background: var(--surface); }
+.mm-save[aria-pressed="true"] svg { fill: var(--ink); }
+.mm-vc-count { position: absolute; bottom: var(--space-8); right: var(--space-8); }
+.mm-vc-title { font: 600 17px/22px var(--font-sans); letter-spacing: -0.01em; }
+.mm-vc-variant { font: 400 14px/20px var(--font-sans); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-specs { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); font: 400 14px/20px var(--font-sans); color: var(--muted); }
+.mm-specs span { display: inline-flex; align-items: center; gap: var(--space-4); }
+.mm-vc-price { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); margin-top: auto; padding-top: var(--space-12); border-top: 1px solid var(--line); }
+.mm-vc-price b { font: 600 20px/24px var(--font-sans); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.mm-vc-price .mm-mo { font: 500 14px/20px var(--font-sans); color: var(--mint-deep); font-variant-numeric: tabular-nums; }
+.mm-vc-foot { display: flex; align-items: center; gap: var(--space-4); font: 400 13px/16px var(--font-sans); color: var(--muted); }
+.mm-vc--list { flex-direction: row; }
+.mm-vc--list .mm-vc-media { width: 320px; flex: none; aspect-ratio: auto; min-height: 220px; }
+.mm-vc--list .mm-card-body { padding: var(--space-24); }
+.mm-vc--list .mm-vc-side { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: var(--space-16); border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .mm-vc--list { flex-direction: column; } .mm-vc--list .mm-vc-media { width: auto; aspect-ratio: 4 / 3; min-height: 0; } }
+
+/* Featured vehicle */
+.mm-feat { display: grid; grid-template-columns: 1.4fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-2xl); overflow: hidden; }
+.mm-feat .mm-ph { min-height: 360px; }
+.mm-feat-body { padding: var(--space-48) var(--space-48); display: flex; flex-direction: column; gap: var(--space-16); }
+.mm-feat-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-16); padding: var(--space-16) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mm-feat-facts dt { font: 500 12px/16px var(--font-sans); color: var(--muted); }
+.mm-feat-facts dd { margin: var(--space-4) 0 0; font: 600 16px/24px var(--font-sans); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .mm-feat { grid-template-columns: 1fr; } .mm-feat .mm-ph { min-height: 240px; } .mm-feat-body { padding: var(--space-24); } }
+
+/* Brand tile + body type tile */
+.mm-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-8); height: 112px; padding: var(--space-16); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
+.mm-tile:hover, .mm-tile.is-hover { border-color: var(--ink); }
+.mm-tile-name { font: 600 18px/24px var(--font-sans); letter-spacing: -0.02em; }
+.mm-tile-count { font: 400 13px/16px var(--font-sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mm-tile svg.mm-body { width: 96px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+
+/* Dealer card */
+.mm-dealer-head { display: flex; gap: var(--space-16); align-items: center; }
+.mm-avatar { width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--fog); display: grid; place-items: center; font: 700 18px/1 var(--font-sans); color: var(--ink); flex: none; }
+.mm-rating { display: inline-flex; align-items: center; gap: var(--space-4); font: 600 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; }
+.mm-rating .mm-ico { width: 16px; height: 16px; fill: var(--ink); stroke: var(--ink); }
+.mm-rating small { font-weight: 400; color: var(--muted); }
+
+/* Review card */
+.mm-review { padding: var(--space-24); gap: var(--space-16); }
+.mm-stars { display: inline-flex; gap: 2px; color: var(--ink); }
+.mm-stars svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.mm-stars svg.off { fill: var(--line); }
+.mm-quote { font: 400 17px/26px var(--font-sans); letter-spacing: -0.005em; }
+.mm-byline { display: flex; align-items: center; gap: var(--space-12); font-size: 14px; line-height: 20px; }
+.mm-byline .mm-avatar { width: 40px; height: 40px; border-radius: 50%; font-size: 14px; }
+
+/* Finance offer card */
+.mm-fin { padding: var(--space-24); gap: var(--space-16); }
+.mm-fin-big { font: 600 40px/44px var(--font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.mm-fin-big small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.mm-fin dl { display: grid; grid-template-columns: 1fr auto; gap: var(--space-8) var(--space-16); margin: 0; font-size: 14px; }
+.mm-fin dt { color: var(--muted); }
+.mm-fin dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.mm-fin .mm-legal { font: 400 12px/16px var(--font-sans); color: var(--muted); }
+
+/* Article card */
+.mm-article .mm-ph { aspect-ratio: 16 / 10; }
+.mm-article .mm-card-body { padding: var(--space-16) 0 0; }
+.mm-article { border: 0; background: transparent; border-radius: 0; overflow: visible; }
+.mm-article .mm-media-wrap { border-radius: var(--radius-lg); overflow: hidden; }
+a.mm-article:hover { box-shadow: none; }
+a.mm-article:hover h4 { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Step card */
+.mm-step { padding: var(--space-24); gap: var(--space-16); background: var(--surface); }
+.mm-step-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--on-mint); font: 600 16px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+
+/* Stat card */
+.mm-stat { padding: var(--space-24); gap: var(--space-4); border: 0; background: transparent; border-left: 0; }
+.mm-stat b { font: 600 40px/44px var(--font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.mm-stat span { color: var(--muted); font-size: 14px; line-height: 20px; }
+
+/* Empty / error state */
+.mm-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-12); padding: var(--space-48) var(--space-24); background: var(--surface); border: 1px dashed var(--subtle); border-radius: var(--radius-lg); }
+.mm-empty .mm-empty-ico { width: 48px; height: 48px; border-radius: 50%; background: var(--fog); display: grid; place-items: center; }
+.mm-empty h4 { margin: 0; font: 600 18px/24px var(--font-sans); }
+.mm-empty p { margin: 0; color: var(--muted); max-width: 360px; }
+
+/* Preview canvas helper */
+.mm-demo { padding: var(--space-24); display: grid; gap: var(--space-24); }
+.mm-demo-row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: flex-start; }
+.mm-demo-label { font: 600 11px/16px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-8); }
+</style><style>.sec{border-bottom:4px solid #000;padding:8px 0}.sec>h6{font:600 12px monospace;margin:8px 24px}</style></head><body><section class="sec" id="ArticleCard"><h6>ArticleCard</h6>
+<div class="mm-demo"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<a class="mm-card mm-article" href="#"><div class="mm-media-wrap"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div></div><div class="mm-card-body"><span class="overline mm-muted">Buying guide</span><h4 class="h4">How to check a used car in 15 minutes</h4><span class="mm-cap">6 min read</span></div></a><a class="mm-card mm-article" href="#"><div class="mm-media-wrap"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div></div><div class="mm-card-body"><span class="overline mm-muted">Electric</span><h4 class="h4">Real-world range: what the numbers mean</h4><span class="mm-cap">8 min read</span></div></a><a class="mm-card mm-article" href="#"><div class="mm-media-wrap"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div></div><div class="mm-card-body"><span class="overline mm-muted">Selling</span><h4 class="h4">Photos that sell: a 10-shot checklist</h4><span class="mm-cap">4 min read</span></div></a>
+</div></div>
+</section><section class="sec" id="Badge"><h6>Badge</h6>
+<div class="mm-demo">
+<div class="mm-demo-label">Positive (mint-tint)</div><div class="mm-demo-row" style="gap:8px">
+<span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Great price</span>
+<span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Electric</span>
+<span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Verified dealer</span>
+<span class="mm-badge mm-badge--positive">Free test drive</span></div>
+<div class="mm-demo-label">Neutral, strong, warning, danger</div><div class="mm-demo-row" style="gap:8px">
+<span class="mm-badge mm-badge--neutral">Hybrid</span>
+<span class="mm-badge mm-badge--neutral"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Listed 2h ago</span>
+<span class="mm-badge mm-badge--strong">Best seller</span>
+<span class="mm-badge mm-badge--warning"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Price reduced £500</span>
+<span class="mm-badge mm-badge--danger"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Sold</span></div>
+<div class="mm-demo-label">Over images</div><div style="background:var(--ink-soft);padding:16px;border-radius:12px;display:flex;gap:8px"><span class="mm-badge mm-badge--overlay"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>24</span><span class="mm-badge mm-badge--overlay">New arrival</span></div>
+</div>
+</section><section class="sec" id="BrandTile"><h6>BrandTile</h6>
+<div class="mm-demo">
+<div class="mm-demo-label">Brand tiles: names in type, no manufacturer logos</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+<a class="mm-tile" href="#"><span class="mm-tile-name">BMW</span><span class="mm-tile-count">212 cars</span></a><a class="mm-tile is-hover" href="#"><span class="mm-tile-name">Audi</span><span class="mm-tile-count">184 cars</span></a><a class="mm-tile" href="#"><span class="mm-tile-name">Ford</span><span class="mm-tile-count">240 cars</span></a><a class="mm-tile" href="#"><span class="mm-tile-name">Tesla</span><span class="mm-tile-count">41 cars</span></a><a class="mm-tile" href="#"><span class="mm-tile-name">Kia</span><span class="mm-tile-count">133 cars</span></a><a class="mm-tile" href="#"><span class="mm-tile-name">Volvo</span><span class="mm-tile-count">77 cars</span></a></div>
+<div class="mm-demo-label">Body type tiles</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+<a class="mm-tile" href="#"><svg class="mm-body" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 31V20l10-3 10-9h40l12 9 10 2 2 12z"/><circle cx="25" cy="31" r="5"/><circle cx="73" cy="31" r="5"/></svg><span class="label">SUV</span></a><a class="mm-tile" href="#"><svg class="mm-body" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 31v-7l14-4 12-10h30l12 10 14 3 2 8z"/><circle cx="24" cy="31" r="5"/><circle cx="72" cy="31" r="5"/></svg><span class="label">Hatchback</span></a><a class="mm-tile" href="#"><svg class="mm-body" viewBox="0 0 96 40" aria-hidden="true"><path d="M4 31v-6l16-4 14-9h26l14 9 16 2 2 8z"/><circle cx="24" cy="31" r="5"/><circle cx="74" cy="31" r="5"/></svg><span class="label">Saloon</span></a><a class="mm-tile" href="#"><svg class="mm-body" viewBox="0 0 96 40" aria-hidden="true"><path d="M4 31v-7l16-4 12-10h46l10 10 4 3v8z"/><circle cx="24" cy="31" r="5"/><circle cx="74" cy="31" r="5"/></svg><span class="label">Estate</span></a><a class="mm-tile" href="#"><svg class="mm-body" viewBox="0 0 96 40" aria-hidden="true"><path d="M4 31v-5l18-5 18-9h18l20 9 14 3 0 7z"/><circle cx="24" cy="31" r="5"/><circle cx="74" cy="31" r="5"/></svg><span class="label">Coupe</span></a><a class="mm-tile" href="#"><svg class="mm-body" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 31V18l8-3 8-9h48l14 11 6 3v11z"/><circle cx="25" cy="31" r="5"/><circle cx="73" cy="31" r="5"/></svg><span class="label">MPV</span></a></div>
+</div>
+</section><section class="sec" id="Button"><h6>Button</h6>
+<div class="mm-demo">
+<div class="mm-demo-label">Variants</div><div class="mm-demo-row">
+<button class="mm-btn mm-btn--primary">Contact seller</button>
+<button class="mm-btn mm-btn--accent"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search 1,240 cars</button>
+<button class="mm-btn mm-btn--secondary">Save search</button>
+<button class="mm-btn mm-btn--ghost">Reset filters</button>
+<button class="mm-btn mm-btn--danger">Delete advert</button></div>
+<div class="mm-demo-label">States (primary)</div><div class="mm-demo-row">
+<button class="mm-btn mm-btn--primary">Default</button>
+<button class="mm-btn mm-btn--primary is-hover">Hover</button>
+<button class="mm-btn mm-btn--primary is-active">Pressed</button>
+<button class="mm-btn mm-btn--primary is-focus">Focus</button>
+<button class="mm-btn mm-btn--primary" disabled>Disabled</button>
+<button class="mm-btn mm-btn--primary is-loading" aria-busy="true"><span class="mm-spin"></span>Sending…</button></div>
+<div class="mm-demo-label">Sizes, icon-only and links</div><div class="mm-demo-row" style="align-items:center">
+<button class="mm-btn mm-btn--primary mm-btn--lg">Large · 56</button>
+<button class="mm-btn mm-btn--primary">Default · 48</button>
+<button class="mm-btn mm-btn--secondary mm-btn--sm">Small · 40</button>
+<button class="mm-btn mm-btn--secondary mm-btn--icon" aria-label="Save"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+<button class="mm-btn mm-btn--ghost mm-btn--sm mm-btn--icon" aria-label="Close"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<a class="mm-link" href="#">View all cars</a>
+<a class="mm-link mm-link--arrow" href="#">See finance options <svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+</div>
+</section><section class="sec" id="Controls"><h6>Controls</h6>
+<div class="mm-demo"><div class="mm-demo-row" style="gap:32px">
+<label class="mm-check"><span class="mm-box"></span>Petrol <span class="mm-cap">(412)</span></label>
+<label class="mm-check"><span class="mm-box is-on"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Electric <span class="mm-cap">(96)</span></label>
+<label class="mm-check" style="color:var(--subtle)"><span class="mm-box" style="border-color:var(--line)"></span>Hydrogen (0)</label></div>
+<div class="mm-demo-row" style="gap:32px">
+<label class="mm-check"><span class="mm-switch is-on" role="switch" aria-checked="true"></span>Email me new matches</label>
+<label class="mm-check"><span class="mm-switch" role="switch" aria-checked="false"></span>Include cars with a deposit taken</label></div></div>
+</section><section class="sec" id="Cover"><h6>Cover</h6><style>
+  html, body { margin: 0; background: var(--mist); }
+  .cv { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--mist); }
+  .art { position: absolute; left: 480px; top: 0; width: 480px; height: 300px; }
+  .ink { fill: var(--ink); } .mint { fill: var(--mint); } .tint { fill: var(--mint-tint); } .fog { fill: var(--fog); }
+  .r { rx: var(--radius-2xl); ry: var(--radius-2xl); }
+  .p { rx: 4px; ry: 4px; }
+  .txt { position: absolute; left: 48px; bottom: 48px; max-width: 420px; }
+  .name { margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 80px; line-height: .92; letter-spacing: -0.04em; color: var(--ink); }
+  .tag { margin: 16px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+<div class="cv">
+  <svg class="art" viewBox="0 0 480 300" aria-hidden="true">
+    <!--
+      blocks: ink 256x232 slab (radius-2xl) bleeding off the top; mint 160x160 bleeding right; mint-tint 160x96 and fog 256x96 bleeding off the bottom.
+      arrangement: one tall graphite slab with satellites; mint is the brand hue, so it gets the second-biggest block even though the UI spends it sparingly.
+      pattern: a literal motif, road lane markings, as rows of pills (radius-full: half of 8px); MintMotor is about cars, and pills echo its chips.
+      steps and radii: pills space-32 x space-8 with space-16 gaps, rows space-48 apart; blocks separated by space-16; corners radius-2xl.
+    -->
+    <rect class="ink r" x="64" y="-24" width="256" height="232"/>
+    <rect class="mint r" x="336" y="48" width="160" height="160"/>
+    <rect class="tint r" x="336" y="224" width="160" height="96"/>
+    <rect class="fog r" x="64" y="224" width="256" height="96"/>
+    <g class="mint">
+      <rect class="p" x="96" y="64" width="32" height="8"/><rect class="p" x="144" y="64" width="32" height="8"/><rect class="p" x="192" y="64" width="32" height="8"/><rect class="p" x="240" y="64" width="32" height="8"/>
+      <rect class="p" x="120" y="112" width="32" height="8"/><rect class="p" x="168" y="112" width="32" height="8"/><rect class="p" x="216" y="112" width="32" height="8"/><rect class="p" x="264" y="112" width="32" height="8"/>
+      <rect class="p" x="96" y="160" width="32" height="8"/><rect class="p" x="144" y="160" width="32" height="8"/><rect class="p" x="192" y="160" width="32" height="8"/><rect class="p" x="240" y="160" width="32" height="8"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <h1 class="name">MintMotor</h1>
+    <p class="tag">Good cars, honestly priced. Graphite &amp; Mint, light theme.</p>
+  </div>
+</div>
+</section><section class="sec" id="DealerCard"><h6>DealerCard</h6>
+<div class="mm-demo"><div class="mm-demo-row">
+<a class="mm-card" href="#" style="width:340px"><div class="mm-card-body" style="padding:24px;gap:16px">
+<div class="mm-dealer-head"><div class="mm-avatar">NM</div><div><h4 class="h4" style="margin:0">Northside Motors</h4><span class="mm-vc-foot"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Leeds · 2.1 miles</span></div></div>
+<div class="mm-row" style="gap:16px"><span class="mm-rating"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>4.8 <small>(312 reviews)</small></span><span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Verified</span></div>
+<div class="mm-vc-price" style="padding-top:16px"><span class="label">86 cars in stock</span><span class="mm-link mm-link--arrow" style="font-size:14px">View dealer <svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></div></a><a class="mm-card is-hover" href="#" style="width:340px"><div class="mm-card-body" style="padding:24px;gap:16px">
+<div class="mm-dealer-head"><div class="mm-avatar">EV</div><div><h4 class="h4" style="margin:0">Electric Avenue Cars</h4><span class="mm-vc-foot"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>York · 21 miles</span></div></div>
+<div class="mm-row" style="gap:16px"><span class="mm-rating"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>4.6 <small>(128 reviews)</small></span><span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Verified</span></div>
+<div class="mm-vc-price" style="padding-top:16px"><span class="label">34 cars in stock</span><span class="mm-link mm-link--arrow" style="font-size:14px">View dealer <svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></div></a>
+</div></div>
+</section><section class="sec" id="EmptyState"><h6>EmptyState</h6>
+<div class="mm-demo" style="grid-template-columns:repeat(3,1fr)">
+<div class="mm-empty"><div class="mm-empty-ico"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/></svg></div><h4>No exact matches</h4><p>Try widening the distance or removing a filter. 14 cars match without “Under 30k miles”.</p><button class="mm-btn mm-btn--secondary mm-btn--sm">Remove “Under 30k miles”</button></div>
+<div class="mm-empty"><div class="mm-empty-ico"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="m2 2 20 20"/></svg></div><h4>Couldn't load cars</h4><p>Something went wrong on our side. Your filters are saved.</p><button class="mm-btn mm-btn--primary mm-btn--sm">Try again</button></div>
+<div class="mm-card" aria-busy="true" aria-label="Loading"><div class="mm-skel" style="aspect-ratio:4/3;border-radius:0"></div><div class="mm-card-body"><div class="mm-skel" style="height:20px;width:70%"></div><div class="mm-skel" style="height:14px;width:50%"></div><div class="mm-skel" style="height:14px;width:85%"></div><div class="mm-skel" style="height:24px;width:40%;margin-top:12px"></div></div></div>
+</div>
+</section><section class="sec" id="FeaturedVehicleCard"><h6>FeaturedVehicleCard</h6>
+<div class="mm-demo"><article class="mm-feat"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div>
+<div class="mm-feat-body"><div class="mm-row" style="gap:8px"><span class="mm-badge mm-badge--strong">Featured</span><span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Electric</span></div>
+<div><h3 class="h1" style="margin:0">Polestar 2</h3><p class="body-l mm-muted" style="margin:4px 0 0">Long Range Single Motor · 2023</p></div>
+<dl class="mm-feat-facts"><div><dt>Range</dt><dd>396 mi</dd></div><div><dt>Mileage</dt><dd>9,800</dd></div><div><dt>Owners</dt><dd>1</dd></div></dl>
+<div class="mm-row" style="justify-content:space-between"><div><div class="price-l">£28,750</div><span class="mm-cap" style="color:var(--mint-deep)">£650/mo est.</span></div><a class="mm-btn mm-btn--primary" href="#">View car <svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></article></div>
+</section><section class="sec" id="FilterChip"><h6>FilterChip</h6>
+<div class="mm-demo">
+<div class="mm-demo-label">Quick filters (toggle)</div><div class="mm-demo-row" style="gap:8px">
+<button class="mm-chip" aria-pressed="true"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Electric <span class="mm-count">96</span></button>
+<button class="mm-chip" aria-pressed="false">Automatic <span class="mm-count">640</span></button>
+<button class="mm-chip is-hover" aria-pressed="false">Under 30k miles <span class="mm-count">318</span></button>
+<button class="mm-chip" aria-pressed="false">ULEZ compliant</button>
+<button class="mm-chip is-disabled" disabled>7 seats <span class="mm-count">0</span></button></div>
+<div class="mm-demo-label">Active filters (removable)</div><div class="mm-demo-row" style="gap:8px;align-items:center">
+<span class="mm-chip mm-chip--removable">BMW<button aria-label="Remove BMW"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+<span class="mm-chip mm-chip--removable">£8,000 – £30,000<button aria-label="Remove price filter"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+<span class="mm-chip mm-chip--removable">Within 25 miles<button aria-label="Remove distance"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+<a class="mm-link" href="#" style="font-size:14px">Clear all</a></div>
+</div>
+</section><section class="sec" id="FinanceOfferCard"><h6>FinanceOfferCard</h6>
+<div class="mm-demo"><div class="mm-demo-row">
+<article class="mm-card mm-fin" style="width:360px"><span class="overline mm-muted">Finance estimate</span><div class="mm-fin-big">£497<small> /month</small></div>
+<div class="mm-stack" style="gap:8px"><div class="mm-row" style="justify-content:space-between"><span class="label">Deposit</span><span class="mm-num">£2,200</span></div><div class="mm-slider"><div class="mm-slider-track"></div><div class="mm-slider-range" style="left:0;right:90%"></div><div class="mm-slider-thumb" style="left:10%"></div></div></div>
+<div class="mm-seg" role="group" aria-label="Term"><button aria-pressed="false">36 mo</button><button aria-pressed="true">48 mo</button><button aria-pressed="false">60 mo</button></div>
+<dl><dt>Cash price</dt><dd>£21,995</dd><dt>Amount of credit</dt><dd>£19,795</dd><dt>Representative APR</dt><dd>9.9%</dd><dt>Total payable</dt><dd>£26,056</dd></dl>
+<p class="mm-legal">Illustrative example only. Not an offer of credit. Rates depend on your circumstances.</p>
+<button class="mm-btn mm-btn--secondary">Check my eligibility</button></article>
+<article class="mm-card mm-fin" style="width:300px;background:var(--mint-tint);border-color:transparent"><span class="mm-badge mm-badge--strong" style="align-self:flex-start">Offer</span><h4 class="h3" style="margin:0">0% APR on selected EVs</h4><p class="mm-muted" style="margin:0">From participating dealers. 36 months, 10% deposit.</p><a class="mm-link mm-link--arrow" href="#">See eligible cars <svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><p class="mm-legal" style="margin-top:auto">Placeholder offer for layout only.</p></article>
+</div></div>
+</section><section class="sec" id="Footer"><h6>Footer</h6>
+<footer class="mm-footer"><div class="mm-footer-grid">
+<div class="mm-stack"><a class="mm-logo" href="#"><i></i>MintMotor</a><p style="margin:0;font-size:14px;line-height:20px;max-width:260px">Good cars, honestly priced. Search used and new cars from verified UK dealers and private sellers.</p>
+<form class="mm-stack" style="gap:8px;max-width:300px"><label class="mm-label" for="nl" style="color:var(--on-ink)">Price drops and new arrivals, monthly</label><div class="mm-row" style="flex-wrap:nowrap;gap:8px"><div class="mm-input" style="flex:1;height:40px"><input id="nl" placeholder="you@example.com" type="email"></div><button class="mm-btn mm-btn--accent mm-btn--sm">Subscribe</button></div></form></div>
+<div><h4>Buy</h4><ul><li><a href="#">Used cars</a></li><li><a href="#">New cars</a></li><li><a href="#">Electric cars</a></li><li><a href="#">Saved cars</a></li></ul></div>
+<div><h4>Sell</h4><ul><li><a href="#">Sell your car</a></li><li><a href="#">Value your car</a></li><li><a href="#">Seller plans</a></li></ul></div>
+<div><h4>Tools</h4><ul><li><a href="#">Vehicle check</a></li><li><a href="#">Finance calculator</a></li><li><a href="#">Compare cars</a></li><li><a href="#">Guides</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Dealers</a></li><li><a href="#">For dealers</a></li></ul></div></div>
+<div class="mm-footer-base"><span>© 2026 MintMotor</span><span class="mm-row" style="gap:24px"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Refunds</a></span></div></footer>
+</section><section class="sec" id="Header"><h6>Header</h6>
+<div style="display:grid;gap:24px;padding:24px">
+<header class="mm-header" style="border-radius:12px;border:1px solid var(--line)"><a class="mm-logo" href="#"><i></i>MintMotor</a>
+<nav class="mm-nav" aria-label="Main"><a href="#" aria-current="page">Buy</a><a href="#">Sell</a><a href="#">Value</a><a href="#">Vehicle check</a><a href="#">Dealers</a></nav>
+<div class="mm-header-end"><a class="mm-btn mm-btn--ghost mm-btn--sm mm-btn--icon mm-dotcount" href="#" aria-label="Saved cars, 3"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b>3</b></a><a class="mm-btn mm-btn--ghost mm-btn--sm" href="#"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Sign in</a><a class="mm-btn mm-btn--secondary mm-btn--sm" href="#">Sell your car</a></div></header>
+<header class="mm-header mm-header--mobile" style="max-width:375px;border-radius:12px;border:1px solid var(--line)"><a class="mm-logo" href="#"><i></i>MintMotor</a><div class="mm-header-end"><a class="mm-btn mm-btn--ghost mm-btn--sm mm-btn--icon mm-dotcount" href="#" aria-label="Saved cars, 3"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b>3</b></a><button class="mm-btn mm-btn--ghost mm-btn--sm mm-btn--icon" aria-label="Open menu" aria-expanded="false"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div></header>
+</div>
+</section><section class="sec" id="Input"><h6>Input</h6>
+<div class="mm-demo" style="grid-template-columns:repeat(3,minmax(0,280px))">
+<div class="mm-field"><label class="mm-label" for="a">Postcode</label><div class="mm-input"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><input id="a" placeholder="e.g. LS1 4AP"></div><span class="mm-help">We use it to sort cars by distance.</span></div>
+<div class="mm-field"><label class="mm-label">Hover</label><div class="mm-input is-hover"><input value="LS1 4AP"></div></div>
+<div class="mm-field"><label class="mm-label">Focus</label><div class="mm-input is-focus"><input value="LS1 4A"></div></div>
+<div class="mm-field"><label class="mm-label" for="e">Registration</label><div class="mm-input is-error"><input id="e" value="AB12 C" aria-invalid="true" aria-describedby="e-err"></div><span class="mm-error" id="e-err"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Enter a full UK registration, like AB12 CDE.</span></div>
+<div class="mm-field"><label class="mm-label">Disabled</label><div class="mm-input is-disabled"><input disabled placeholder="Not available"></div></div>
+<div class="mm-field"><label class="mm-label" for="p">Deposit</label><div class="mm-input"><span class="mm-prefix">£</span><input id="p" inputmode="numeric" value="3,000" class="mm-num"></div></div>
+</div>
+</section><section class="sec" id="Modal"><h6>Modal</h6>
+<div class="mm-scrim" style="min-height:470px">
+<div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="t">
+<div class="mm-modal-head"><h3 class="h3" id="t" style="font-size:20px;line-height:28px">Request a test drive</h3><button class="mm-btn mm-btn--ghost mm-btn--sm mm-btn--icon" aria-label="Close"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="mm-modal-body"><p class="mm-muted" style="margin:0;font-size:14px">BMW 3 Series 330e M Sport · Northside Motors, Leeds</p>
+<div class="mm-field"><span class="mm-label">Preferred day</span><div class="mm-input mm-input--select"><span>Saturday 19 December</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-field"><span class="mm-label">Time</span><div class="mm-row" style="gap:8px"><button class="mm-chip" aria-pressed="false">Morning</button><button class="mm-chip" aria-pressed="true">Afternoon</button><button class="mm-chip" aria-pressed="false">Evening</button></div></div>
+<div class="mm-field"><label class="mm-label" for="ph">Phone</label><div class="mm-input"><input id="ph" placeholder="07700 900123" inputmode="tel"></div></div></div>
+<div class="mm-modal-foot"><button class="mm-btn mm-btn--ghost">Cancel</button><button class="mm-btn mm-btn--primary">Send request</button></div>
+</div></div>
+</section><section class="sec" id="ReviewCard"><h6>ReviewCard</h6>
+<div class="mm-demo"><div class="mm-demo-row">
+<figure class="mm-card mm-review" style="width:380px;margin:0"><span class="mm-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><blockquote class="mm-quote" style="margin:0">“Found a one-owner ID.3 twenty minutes from home. The history check gave me the confidence to go and see it the same day.”</blockquote><figcaption class="mm-byline"><span class="mm-avatar">P</span><span><strong>Priya S.</strong><br><span class="mm-muted">Bought a Volkswagen ID.3 · Nov 2026</span></span></figcaption></figure><figure class="mm-card mm-review" style="width:380px;margin:0"><span class="mm-stars" role="img" aria-label="4 out of 5 stars"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg viewBox="0 0 24 24" class="off" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><blockquote class="mm-quote" style="margin:0">“Listed my Golf on a Sunday night, had three serious enquiries by Tuesday. The valuation was spot on.”</blockquote><figcaption class="mm-byline"><span class="mm-avatar">T</span><span><strong>Tom R.</strong><br><span class="mm-muted">Sold a Volkswagen Golf · Nov 2026</span></span></figcaption></figure>
+</div></div>
+</section><section class="sec" id="SearchBar"><h6>SearchBar</h6>
+<div class="mm-demo" style="background:var(--mist)">
+<form class="mm-search" role="search" aria-label="Find a car">
+<div class="mm-tabs mm-tabs--accent" role="tablist"><button class="mm-tab" role="tab" aria-selected="true" type="button">All cars</button><button class="mm-tab" role="tab" aria-selected="false" type="button">Used</button><button class="mm-tab" role="tab" aria-selected="false" type="button">New</button><button class="mm-tab" role="tab" aria-selected="false" type="button">Electric</button></div>
+<div class="mm-search-fields">
+<label class="mm-input"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="mm-k"><small>Postcode</small><span><input value="LS1 4AP" aria-label="Postcode"></span></span></label>
+<div class="mm-input mm-input--select is-focus"><span class="mm-k"><small>Make</small><span>BMW</span></span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="mm-input mm-input--select"><span class="mm-k"><small>Model</small><span>Any model</span></span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="mm-input mm-input--select"><span class="mm-k"><small>Max price</small><span>£30,000</span></span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+<button class="mm-btn mm-btn--accent mm-btn--lg" type="submit"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search <span class="mm-num">212</span> cars</button></div>
+<div class="mm-search-foot"><span>Popular: <a class="mm-link" href="#">Electric under £20k</a> · <a class="mm-link" href="#">7 seaters</a> · <a class="mm-link" href="#">First cars</a></span><a class="mm-link mm-link--arrow" href="#"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>More filters</a></div>
+</form></div>
+</section><section class="sec" id="Select"><h6>Select</h6>
+<div class="mm-demo" style="grid-template-columns:280px 280px 280px">
+<div class="mm-stack"><div class="mm-field"><span class="mm-label">Make</span><div class="mm-input mm-input--select" role="combobox" aria-expanded="false"><span>Any make</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-field"><span class="mm-label">Model</span><div class="mm-input mm-input--select is-disabled" aria-disabled="true"><span>Choose a make first</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+<div class="mm-stack"><div class="mm-field"><span class="mm-label">Make</span><div class="mm-input mm-input--select is-focus" role="combobox" aria-expanded="true"><span>BMW</span><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-menu" role="listbox"><div class="mm-menu-head mm-cap">Popular</div>
+<div role="option" aria-selected="true">BMW <span class="mm-cap">(212)</span></div>
+<div role="option" class="is-hover">Audi <span class="mm-cap">(184)</span></div>
+<div role="option">Ford <span class="mm-cap">(240)</span></div><div class="mm-menu-sep"></div>
+<div role="option" aria-disabled="true">Alpine <span class="mm-cap">(0)</span></div></div></div>
+<div class="mm-stack"><div class="mm-field"><span class="mm-label">Model</span><div class="mm-input mm-input--select is-focus"><input value="Zest" aria-label="Search models"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="mm-menu"><div class="mm-menu-empty">No models match “Zest”. Check the spelling or <a class="mm-link" href="#">browse all BMW</a>.</div></div></div>
+</div>
+</section><section class="sec" id="Slider"><h6>Slider</h6>
+<div class="mm-demo" style="grid-template-columns:320px 320px">
+<div class="mm-stack"><span class="mm-label">Price</span>
+<div><div class="mm-histo" aria-hidden="true"><i style="height:9%"></i><i style="height:15%"></i><i style="height:24%"></i><i style="height:36%" class="is-in"></i><i style="height:54%" class="is-in"></i><i style="height:72%" class="is-in"></i><i style="height:90%" class="is-in"></i><i style="height:78%" class="is-in"></i><i style="height:66%" class="is-in"></i><i style="height:48%" class="is-in"></i><i style="height:36%" class="is-in"></i><i style="height:27%"></i><i style="height:18%"></i><i style="height:12%"></i><i style="height:9%"></i><i style="height:6%"></i></div>
+<div class="mm-slider"><div class="mm-slider-track"></div><div class="mm-slider-range" style="left:18%;right:31%"></div><div class="mm-slider-thumb" style="left:18%" role="slider" aria-label="Minimum price" aria-valuetext="£8,000"></div><div class="mm-slider-thumb is-focus" style="left:69%" role="slider" aria-label="Maximum price" aria-valuetext="£30,000"></div></div></div>
+<div class="mm-row" style="flex-wrap:nowrap"><div class="mm-input mm-btn--sm" style="height:40px"><span class="mm-prefix">£</span><input class="mm-num" value="8,000" aria-label="Minimum price"></div><span class="mm-muted">to</span><div class="mm-input" style="height:40px"><span class="mm-prefix">£</span><input class="mm-num" value="30,000" aria-label="Maximum price"></div></div></div>
+<div class="mm-stack"><span class="mm-label">Year</span>
+<div class="mm-slider" style="margin-top:48px"><div class="mm-slider-track"></div><div class="mm-slider-range" style="left:40%;right:0"></div><div class="mm-slider-thumb" style="left:40%"></div><div class="mm-slider-thumb" style="left:100%"></div></div>
+<p class="mm-help" style="margin:0">2018 to 2026</p>
+<span class="mm-label" style="margin-top:8px">Disabled</span><div class="mm-slider is-disabled"><div class="mm-slider-track"></div><div class="mm-slider-range" style="left:0;right:50%"></div><div class="mm-slider-thumb" style="left:50%"></div></div></div>
+</div>
+</section><section class="sec" id="StatCard"><h6>StatCard</h6>
+<div class="mm-demo"><div style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:16px">
+<div class="mm-card mm-stat" style=""><b>1,240</b><span>cars for sale today</span></div><div class="mm-card mm-stat" style="border-left:1px solid var(--line);border-radius:0"><b>86</b><span>verified dealers</span></div><div class="mm-card mm-stat" style="border-left:1px solid var(--line);border-radius:0"><b>4.8/5</b><span>average seller rating</span></div><div class="mm-card mm-stat" style="border-left:1px solid var(--line);border-radius:0"><b>12,400</b><span>vehicle checks run</span></div>
+</div><p class="mm-cap">Sample numbers. Use live counts only; hide the strip if a value is unavailable.</p></div>
+</section><section class="sec" id="StepCard"><h6>StepCard</h6>
+<div class="mm-demo"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div class="mm-card mm-step"><span class="mm-step-n">1</span><h4 class="h3" style="font-size:20px;line-height:26px">Search</h4><p class="mm-muted">Filter 1,240 cars by what matters: budget, distance, monthly price.</p></div><div class="mm-card mm-step"><span class="mm-step-n">2</span><h4 class="h3" style="font-size:20px;line-height:26px">Check</h4><p class="mm-muted">Every listing links to a vehicle history check before you travel.</p></div><div class="mm-card mm-step"><span class="mm-step-n">3</span><h4 class="h3" style="font-size:20px;line-height:26px">Drive</h4><p class="mm-muted">Message the seller or request a test drive in two taps.</p></div>
+</div></div>
+</section><section class="sec" id="Tabs"><h6>Tabs</h6>
+<div class="mm-demo">
+<div class="mm-demo-label">Underline tabs: page sections</div>
+<div class="mm-tabs" role="tablist"><button class="mm-tab" role="tab" aria-selected="true">Overview</button><button class="mm-tab" role="tab" aria-selected="false">Specification</button><button class="mm-tab" role="tab" aria-selected="false">History check</button><button class="mm-tab" role="tab" aria-selected="false">Finance</button><button class="mm-tab" role="tab" aria-disabled="true">Reviews (soon)</button></div>
+<div class="mm-demo-label">Segmented control: view switches</div>
+<div class="mm-row"><div class="mm-seg" role="group" aria-label="Layout"><button aria-pressed="true">Grid</button><button aria-pressed="false">List</button></div>
+<div class="mm-seg" role="group" aria-label="Price display"><button aria-pressed="false">Total price</button><button aria-pressed="true">Monthly</button></div></div>
+</div>
+</section><section class="sec" id="Toast"><h6>Toast</h6>
+<div class="mm-demo">
+<div class="mm-demo-row">
+<div class="mm-toast" role="status"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div class="mm-toast-body"><strong>Saved to your list</strong>BMW 3 Series 330e M Sport. <a href="#">View saved</a></div><button aria-label="Dismiss"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="mm-toast mm-toast--error" role="alert"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><div class="mm-toast-body"><strong>Message not sent</strong>Check your connection and try again. <a href="#">Retry</a></div><button aria-label="Dismiss"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+<div class="mm-stack" style="max-width:640px">
+<div class="mm-notice mm-notice--info"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Monthly prices are estimates based on a 10% deposit over 48 months at 9.9% APR representative. Your rate may differ.</span></div>
+<div class="mm-notice mm-notice--warning"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span><strong>MOT due in 3 weeks.</strong> Ask the seller whether a new MOT is included.</span></div>
+<div class="mm-notice mm-notice--error"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>We couldn't load this car's history. <a class="mm-link" href="#" style="color:inherit">Try again</a></span></div></div>
+</div>
+</section><section class="sec" id="VehicleCard"><h6>VehicleCard</h6>
+<div class="mm-demo"><div class="mm-demo-row">
+
+<a class="mm-card mm-vc " href="#" style="width:300px">
+  <div class="mm-vc-media"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div>
+    <div class="mm-badges"><span class="mm-badge mm-badge--positive"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Great price</span></div>
+    <button class="mm-save" type="button" aria-label="Save BMW 3 Series" aria-pressed="false"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+    <span class="mm-badge mm-badge--overlay mm-vc-count"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>24</span>
+  </div>
+  <div class="mm-card-body">
+    <div><h4 class="mm-vc-title">BMW 3 Series</h4><p class="mm-vc-variant">330e M Sport 4dr Auto</p></div>
+    <div class="mm-specs"><span>2021</span><span>28,400 mi</span><span>Plug-in hybrid</span><span>Auto</span></div>
+    <div class="mm-vc-price"><b>£21,995</b><span class="mm-mo">£497/mo est.</span></div>
+    <div class="mm-vc-foot"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Leeds · 12 miles</div>
+  </div>
+</a>
+
+<a class="mm-card mm-vc is-hover" href="#" style="width:300px">
+  <div class="mm-vc-media"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div>
+    <div class="mm-badges"><span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Electric</span></div>
+    <button class="mm-save" type="button" aria-label="Save Volkswagen ID.3" aria-pressed="true"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+    <span class="mm-badge mm-badge--overlay mm-vc-count"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>24</span>
+  </div>
+  <div class="mm-card-body">
+    <div><h4 class="mm-vc-title">Volkswagen ID.3</h4><p class="mm-vc-variant">Pro S 77kWh Life Auto</p></div>
+    <div class="mm-specs"><span>2022</span><span>14,100 mi</span><span>Electric</span><span>Auto</span></div>
+    <div class="mm-vc-price"><b>£19,450</b><span class="mm-mo">£440/mo est.</span></div>
+    <div class="mm-vc-foot"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Wakefield · 9 miles</div>
+  </div>
+</a>
+
+<a class="mm-card mm-vc " href="#" style="width:300px">
+  <div class="mm-vc-media"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div>
+    <div class="mm-badges"><span class="mm-badge mm-badge--warning"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Price reduced</span></div>
+    <button class="mm-save" type="button" aria-label="Save Ford Puma" aria-pressed="false"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+    <span class="mm-badge mm-badge--overlay mm-vc-count"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>24</span>
+  </div>
+  <div class="mm-card-body">
+    <div><h4 class="mm-vc-title">Ford Puma</h4><p class="mm-vc-variant">1.0 EcoBoost Hybrid mHEV ST-Line X</p></div>
+    <div class="mm-specs"><span>2020</span><span>41,900 mi</span><span>Hybrid</span><span>Manual</span></div>
+    <div class="mm-vc-price"><b>£13,250</b><span class="mm-mo">£300/mo est.</span></div>
+    <div class="mm-vc-foot"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Private seller · Harrogate · 18 miles</div>
+  </div>
+</a>
+</div></div>
+</section><section class="sec" id="VehicleListCard"><h6>VehicleListCard</h6>
+<div class="mm-demo"><article class="mm-card mm-vc mm-vc--list" style="max-width:900px">
+<div class="mm-vc-media"><div class="mm-ph " role="img" aria-label="Car photo placeholder"><svg class="mm-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M12 66c0-8 6-14 16-16l34-5c14-13 34-21 60-21 27 0 45 8 63 19l30 6c10 2 15 8 15 17v6H12z"/><circle cx="62" cy="70" r="15" fill="#fff"/><circle cx="62" cy="70" r="9"/><circle cx="186" cy="70" r="15" fill="#fff"/><circle cx="186" cy="70" r="9"/></svg></div><div class="mm-badges"><span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Great price</span></div><button class="mm-save" aria-label="Save" aria-pressed="false"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button><span class="mm-badge mm-badge--overlay mm-vc-count"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>24</span></div>
+<div class="mm-card-body"><div class="mm-row" style="justify-content:space-between;align-items:flex-start"><div><h4 class="mm-vc-title" style="font-size:20px;line-height:26px">BMW 3 Series</h4><p class="mm-vc-variant">330e M Sport 4dr Auto · Mineral grey</p></div><span class="mm-badge mm-badge--positive"><svg class="mm-ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Verified dealer</span></div>
+<div class="mm-specs"><span><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>2021 (71 reg)</span><span><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>28,400 miles</span><span><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>Plug-in hybrid</span><span><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Automatic</span></div>
+<p class="mm-muted" style="font-size:14px;line-height:20px">One owner, full BMW service history, heated seats, Live Cockpit Professional, 2 keys.</p>
+<div class="mm-vc-side"><div><div class="price">£21,995</div><span class="mm-cap" style="color:var(--mint-deep)">£497/mo est. · <a class="mm-link" style="color:inherit;font-weight:500" href="#">Representative example</a></span></div><div class="mm-row"><span class="mm-vc-foot"><svg class="mm-ico mm-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Northside Motors · Leeds · 12 miles</span><a class="mm-btn mm-btn--secondary mm-btn--sm" href="#">View car</a></div></div></div></article></div>
+</section></body></html>

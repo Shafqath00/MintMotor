@@ -1,0 +1,75 @@
+/* MintMotor design system — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ink: #0F1214;
+  --ink-soft: #2A3033;
+  --muted: #5A625E;
+  --subtle: #8A918D;
+  --line: #E2E5E2;
+  --surface: #FFFFFF;
+  --mist: #F5F6F4;
+  --fog: #ECEEEB;
+  --mint: #35D49A;
+  --mint-hover: #22B07D;
+  --mint-deep: #0A7A55;
+  --mint-tint: #E3F7EE;
+  --on-mint: var(--ink);
+  --on-ink: #FFFFFF;
+  --on-ink-muted: #A9B0AC;
+  --danger: #B42318;
+  --danger-tint: #FDECEA;
+  --warning: #7A4D00;
+  --warning-tint: #FFF4DB;
+  --info: #1D5FD1;
+  --info-tint: #E8F0FD;
+  --focus: var(--mint-deep);
+  --scrim: rgba(15, 18, 20, 0.48);
+  --shadow-sm: 0 1px 2px rgba(15, 18, 20, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 18, 20, 0.08);
+  --shadow-lg: 0 24px 48px rgba(15, 18, 20, 0.16);
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --container-max: 1280px;
+  --gutter-mobile: 16px;
+  --gutter-tablet: 24px;
+  --gutter-desktop: 32px;
+  --header-height: 72px;
+  --control-height: 48px;
+  --font-sans: Geist, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+.display-xl { font-family: var(--font-sans); font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.035em; }
+.display-l { font-family: var(--font-sans); font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -0.03em; }
+.h1 { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.025em; }
+.h2 { font-family: var(--font-sans); font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.h3 { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.015em; }
+.h4 { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.body-l { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-s { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; }
+.price-l { font-family: var(--font-sans); font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
+.price { font-family: var(--font-sans); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.stat { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.03em; }
