@@ -32,3 +32,9 @@
 - Phase 1 done: `01-audit.md`, `palettes.html`.
 - Phase 2 done: `02-ia.md`.
 - Phase 3 done: the design system is in Claude Design at https://claude.ai/artifact/2bMo9QP2jhcY9SyHdj4z5J. Its source is in `design/system/project/`; the component previews are regenerated with `node design/system/build-components.js`. `design/system/preview-all.html` shows every preview on one local page.
+- Phase 4 in progress, all page designs in one Claude Design canvas: https://claude.ai/artifact/4bj5wpP6x41NaYVHWLigTp. Source: `design/home-canvas/`.
+  - Homepage: desktop and mobile, with the generated images (`design/images/`, prompts in `design/images/PROMPTS.md`).
+  - Search results: desktop and mobile. The list/grid toggle works.
+  - Car detail: desktop and mobile. The gallery, the finance calculator (deposit and term) and Save work.
+  - The inner pages are built by `design/home-canvas/src/build.py`, which copies the header and footer from `Main.dc.html`.
+  - Still to do: compare, saved, finance, sell/value, vehicle check, dealers, guides, about, sign-in.

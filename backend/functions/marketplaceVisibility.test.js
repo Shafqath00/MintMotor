@@ -109,7 +109,16 @@ const db = fakeDatabase({
   },
   dealers: {
     "dealer-1": {
+      id: "dealer-1",
       dealerStatus: "approved",
+      businessName: "Northside Motors",
+      email: "private-login@example.com",
+      companyNumber: "01234567",
+      postcode: "LS1 4AP",
+    },
+    "dealer-suspended": {
+      dealerStatus: "suspended",
+      businessName: "Hidden Cars",
     },
   },
   storageDealerStatus: { "dealer-1": { dealerStatus: "approved" } },
@@ -192,4 +201,10 @@ test("GET /dealer/network/cars ONLY returns eligible private seller dealer-netwo
   const ids = res.body.cars.map((c) => c.id);
   assert.ok(ids.includes("dealer-network-free-car"), "Private dealer-network-free should be in dealer network");
   assert.ok(!ids.includes("dealer-active-car"), "Dealer inventory should NOT be in dealer network (now public only)");
+});
+
+test("public dealership directory and showroom endpoints no longer exist", async () => {
+  for (const path of ["/dealers", "/dealers/dealer-1", "/dealers/dealer-suspended"]) {
+    assert.equal((await request(app).get(path)).status, 404, `${path} must not be served`);
+  }
 });
