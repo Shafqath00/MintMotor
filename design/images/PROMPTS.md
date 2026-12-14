@@ -63,3 +63,15 @@ ChatGPT image prompt:
 > Create an image: wide 21:9 lifestyle photograph for the homepage of a friendly UK car marketplace. A modern pearl-white family SUV parked on the RIGHT third of the frame on a quiet, tree-lined British residential street with warm brick houses and green hedges, late afternoon golden-hour sunshine. Bright, airy, warm and welcoming mood: soft warm sunlight, gentle lens flare, creamy pale sky, light beige and soft green tones, shallow depth of field. The LEFT half of the frame is calm and bright (soft blurred street, sky and foliage) with clean space for headline text. Natural, premium, editorial automotive lifestyle photography, true-to-life colours, not dark, not dramatic, no people, no logos, no badges, no readable number plate, no text.
 
 Used as `frontend/src/assets/generated/home/hero-golden-street.webp` (+ `-1100` smaller size). The dark `hero-night-gt` version was rejected as too aggressive.
+
+## handover-uk.png (homepage "Sell privately" card and Value page, 2026-12-15)
+Replaces the earlier handover photo so the people look British and the street is a UK one.
+> Create an image: warm, natural lifestyle photograph, 16:9 landscape, for a UK car marketplace. A friendly British man in his 40s with short light-brown hair, wearing a casual navy jumper, hands a set of car keys to a smiling British couple (a woman with shoulder-length brown hair in a light raincoat and a man in a checked shirt) on a typical UK suburban residential street with red-brick terraced houses, parked hatchback behind them, soft overcast-bright British daylight, shallow depth of field. Genuine, trustworthy, welcoming mood, true-to-life skin tones and colours, editorial quality, no text, no logos, no readable number plates.
+
+## budget-range-1..4.png ("Find cars within your budget" cards, 2026-12-15)
+Four original, unbranded cars in real colours on a white background, generated one after another in the same chat. Each prompt: "Create an image[, same style and framing as the previous ones]: a single studio product render of an original, unbranded <car>, <colour> paint, three-quarter front view facing left, glossy realistic paint, clean alloy wheels, subtle soft ground shadow, on a pure plain white background. 3:2 landscape, car centred and filling most of the frame. No logos, no badges, no text, no number plate, no people."
+- Range 1 (Under £10,000): compact city hatchback, vibrant ocean-blue metallic
+- Range 2 (£10,000–£20,000): family saloon / sedan, rich metallic silver
+- Range 3 (£20,000–£35,000): modern crossover SUV with roof rails, deep forest-green metallic
+- Range 4 (£35,000+): luxury full-size SUV with chrome trim, deep burgundy-red metallic
+Used as `frontend/src/assets/generated/budget/range-1..4.webp` (background pushed to pure white so they sit on the white cards).
